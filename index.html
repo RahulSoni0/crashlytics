@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>crashlytics.in — Crash insights for Android engineers</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Crash insights for Android engineers. Blogs, tools, and experiments around crashes, ANRs, stability, and performance." />
+  <meta name="keywords" content="Android crashes, ANR, Crash analysis, Android performance, stability, crash debugging" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="crashlytics.in" />
+  <meta property="og:description" content="Crash insights for Android engineers" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --card: #151518;
+      --text: #eaeaf0;
+      --muted: #a1a1aa;
+      --accent: #7c7cff;
+      --border: #27272a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(1200px 600px at 50% -20%, #1b1b3a 0%, var(--bg) 40%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 96px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      font-size: 18px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      max-width: 720px;
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      line-height: 1.1;
+      margin: 0 0 24px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    section {
+      margin-top: 120px;
+    }
+
+    section h2 {
+      font-size: 28px;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    section p {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 160px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    footer span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-right: 16px;
+      font-size: 13px;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">crashlytics.in</div>
+      <nav>
+        <a href="#">Blogs</a>
+        <a href="#">Tools</a>
+        <a href="#">Experiments</a>
+      </nav>
+    </header>
+
+    <!-- HERO / COMING SOON -->
+    <div class="hero" style="margin-top:40px;">
+      <h1>Crash insights for Android engineers.</h1>
+      <p>
+        Practical learnings from real production issues — crashes, ANRs,
+        performance regressions, release failures, and stability trade‑offs at scale.
+      </p>
+
+      <div class="pill-row" style="margin-bottom:32px;">
+        <div class="pill">Production Crashes</div>
+        <div class="pill">ANRs & Jank</div>
+        <div class="pill">Release Health</div>
+        <div class="pill">Architecture</div>
+        <div class="pill">Experiments</div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span style="background:rgba(124,124,255,0.15); color:var(--accent); padding:10px 14px; border-radius:10px; font-size:14px; font-weight:600;">Coming soon</span>
+        <span style="color:var(--muted); font-size:14px;">Blogs · Tools · Experiments</span>
+      </div>
+    </div>
+
+    <!-- WHAT TO EXPECT -->
+    <section style="margin-top:96px;">
+      <h2>What to expect</h2>
+      <p>
+        crashlytics.in is an independent space focused on improving Android app
+        stability through hands‑on engineering insights and small, practical tools.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Blogs</h3>
+          <p>Postmortems, deep dives, and debugging guides from real production issues.</p>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <p>Lightweight utilities that complement existing crash analytics stacks.</p>
+        </div>
+        <div class="card">
+          <h3>Experiments</h3>
+          <p>Small experiments around stability, performance, and release confidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span>Built by Android engineers, for Android engineers.</span>
+      <span>Independent project. Not affiliated with Google or Firebase Crashlytics.</span>
+      <div>
+        <a href="#">Twitter</a>
+        <a href="#">GitHub</a>
+        <a href="mailto:hello@crashlytics.in">Contact</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+
