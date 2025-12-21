@@ -10,7 +10,7 @@ import MyBookings from './pages/MyBookings'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Profile from './pages/Profile'
-
+import { Analytics } from "@vercel/analytics/next"
 function App() {
   return (
     <Router>
