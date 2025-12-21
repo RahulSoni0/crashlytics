@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { useEffect } from "react"
 import { AuthProvider } from './components/AuthProvider'
 import { inject } from "@vercel/analytics"
+import { injectSpeedInsights } from "@vercel/speed-insights"
 
 import Home from './pages/Home'
 import Blogs from './pages/Blogs'
@@ -17,6 +18,7 @@ import Profile from './pages/Profile'
 function App() {
   useEffect(() => {
     inject()
+    injectSpeedInsights()
   }, [])
 
   return (
