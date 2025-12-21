@@ -1,5 +1,8 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { useEffect } from "react"
 import { AuthProvider } from './components/AuthProvider'
+import { inject } from "@vercel/analytics"
+
 import Home from './pages/Home'
 import Blogs from './pages/Blogs'
 import ArticleDetail from './pages/ArticleDetail'
@@ -10,8 +13,12 @@ import MyBookings from './pages/MyBookings'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Profile from './pages/Profile'
-import { Analytics } from "@vercel/analytics/next"
+
 function App() {
+  useEffect(() => {
+    inject()
+  }, [])
+
   return (
     <Router>
       <AuthProvider>
