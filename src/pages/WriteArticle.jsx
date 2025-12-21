@@ -8,7 +8,7 @@ import DarkHeader from '../components/DarkHeader'
 
 export default function WriteArticle() {
   const { id } = useParams()
-  const { user } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
@@ -19,10 +19,20 @@ export default function WriteArticle() {
   })
 
   useEffect(() => {
+    // Wait for auth to finish loading before checking user
+    if (authLoading) {
+      return
+    }
+    
+    if (!user) {
+      navigate('/login')
+      return
+    }
+    
     if (id && user) {
       fetchArticle()
     }
-  }, [id, user])
+  }, [id, user, authLoading, navigate])
 
   const fetchArticle = async () => {
     try {
@@ -48,6 +58,12 @@ export default function WriteArticle() {
   }
 
   const handleSave = async (publish = false) => {
+    if (!user) {
+      alert('Please sign in to save articles')
+      navigate('/login')
+      return
+    }
+
     if (!formData.title.trim()) {
       alert('Please enter a title')
       return
@@ -103,6 +119,23 @@ export default function WriteArticle() {
     } finally {
       setLoading(false)
     }
+  }
+
+  // Show loading while auth is checking
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gray-900">
+        <DarkHeader />
+        <div className="flex justify-center items-center min-h-[calc(100vh-4rem)]">
+          <div className="w-12 h-12 border-4 border-gray-700 border-t-white rounded-full animate-spin" />
+        </div>
+      </div>
+    )
+  }
+
+  // If auth finished loading and no user, show nothing (redirect will happen)
+  if (!user) {
+    return null
   }
 
   return (

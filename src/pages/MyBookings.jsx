@@ -7,7 +7,7 @@ import { useAuth } from '../components/AuthProvider'
 import DarkHeader from '../components/DarkHeader'
 
 export default function MyBookings() {
-  const { user } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const navigate = useNavigate()
   const [bookings, setBookings] = useState([])
   const [activeTab, setActiveTab] = useState('upcoming')
@@ -20,12 +20,18 @@ export default function MyBookings() {
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
+    // Wait for auth to finish loading before checking user
+    if (authLoading) {
+      return
+    }
+    
     if (!user) {
       navigate('/login')
       return
     }
+    
     fetchBookings()
-  }, [user, navigate])
+  }, [user, authLoading, navigate])
 
   const fetchBookings = async () => {
     if (!user) return
@@ -246,7 +252,8 @@ export default function MyBookings() {
 
   const displayBookings = activeTab === 'upcoming' ? upcomingBookings : pastBookings
 
-  if (loading) {
+  // Show loading while auth is checking or bookings are loading
+  if (authLoading || loading) {
     return (
       <div className="min-h-screen bg-gray-900">
         <DarkHeader />
@@ -255,6 +262,11 @@ export default function MyBookings() {
         </div>
       </div>
     )
+  }
+
+  // If auth finished loading and no user, show nothing (redirect will happen)
+  if (!user) {
+    return null
   }
 
   return (

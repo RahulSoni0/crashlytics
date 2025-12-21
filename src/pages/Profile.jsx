@@ -7,7 +7,7 @@ import { storage, db } from '../lib/firebase'
 import DarkHeader from '../components/DarkHeader'
 
 export default function Profile() {
-  const { user, profile, updateProfile, signOut } = useAuth()
+  const { user, profile, updateProfile, signOut, loading: authLoading } = useAuth()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -29,6 +29,11 @@ export default function Profile() {
   const [expertLoading, setExpertLoading] = useState(false)
 
   useEffect(() => {
+    // Wait for auth to finish loading before checking user
+    if (authLoading) {
+      return
+    }
+    
     if (!user) {
       navigate('/login')
       return
@@ -47,7 +52,7 @@ export default function Profile() {
         expertise_areas: profile.expertise_areas?.join(', ') || '',
       })
     }
-  }, [user, profile, navigate])
+  }, [user, profile, navigate, authLoading])
 
   useEffect(() => {
     if (user) {
@@ -184,7 +189,22 @@ export default function Profile() {
     }
   }
 
-  if (!user) return null
+  // Show loading while auth is checking
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gray-900">
+        <DarkHeader />
+        <div className="flex justify-center items-center min-h-[calc(100vh-4rem)]">
+          <div className="w-12 h-12 border-4 border-gray-700 border-t-white rounded-full animate-spin" />
+        </div>
+      </div>
+    )
+  }
+
+  // If auth finished loading and no user, show nothing (redirect will happen)
+  if (!user) {
+    return null
+  }
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
